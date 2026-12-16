@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Paired Postcard Club — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="masthead">
+    <div id="brand">
+      <div id="stamp" aria-hidden="true">✉</div>
+      <div>
+        <h1>The Paired Postcard Club</h1>
+        <p id="tagline">Every postcard arrives twice. One of them is lying — find where.</p>
+      </div>
+    </div>
+    <div id="club-card">
+      <span class="club-label">CLUB SCORE</span>
+      <span id="club-score">0</span>
+      <span class="club-label" id="club-stars">☆☆☆☆☆☆</span>
+    </div>
+  </header>
+
+  <!-- Level select -->
+  <section id="screen-levels" class="screen">
+    <div id="levels-head">
+      <h2>Choose a postcard pair</h2>
+      <p>Six scenes from the club album. Later postcards hide more lies, in smaller places.</p>
+    </div>
+    <div id="level-grid"></div>
+    <p id="levels-foot">Click a difference on either postcard · <kbd>H</kbd> hint · <kbd>←→↑↓</kbd> + <kbd>Enter</kbd> keyboard hunt · wrong clicks cost points</p>
+  </section>
+
+  <!-- Play -->
+  <section id="screen-play" class="screen hidden">
+    <div id="hud">
+      <button id="btn-levels" class="hud-btn" title="Back to the album (L)">☰ Album</button>
+      <div id="hud-scene">
+        <span id="scene-name">Harbor Dawn</span>
+        <span id="scene-sub">Postcard No. 1 · Gentle</span>
+      </div>
+      <div id="hud-counter" title="Differences still hiding">
+        <span id="counter-big">6 of 6 left</span>
+        <span id="counter-dots"></span>
+      </div>
+      <div class="hud-stat"><span class="hud-label">TIME</span><span id="hud-time">0:00</span></div>
+      <div class="hud-stat"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+      <div class="hud-stat"><span class="hud-label">STREAK</span><span id="hud-streak">—</span></div>
+      <button id="btn-hint" class="hud-btn hint" title="Reveal one hiding spot (H)">💡 Hint</button>
+      <button id="btn-restart" class="hud-btn" title="Shuffle and restart (R)">↻</button>
+    </div>
+
+    <div id="panels">
+      <figure class="panel-card">
+        <figcaption><span class="panel-tag original">ORIGINAL</span><span class="panel-note">as it was sent</span></figcaption>
+        <canvas id="panel-left" width="560" height="420"></canvas>
+      </figure>
+      <div id="versus" aria-hidden="true">≠</div>
+      <figure class="panel-card">
+        <figcaption><span class="panel-tag twin">THE TWIN</span><span class="panel-note">something changed…</span></figcaption>
+        <canvas id="panel-right" width="560" height="420"></canvas>
+      </figure>
+    </div>
+
+    <div id="play-foot">
+      <span id="message">Study both postcards. Click where they disagree — on either one.</span>
+      <span id="found-list"></span>
+    </div>
+  </section>
+
+  <!-- Complete overlay -->
+  <div id="overlay-complete" class="hidden">
+    <div id="complete-card">
+      <div id="complete-stamp">PAIR SOLVED</div>
+      <h2 id="complete-title">Harbor Dawn, solved!</h2>
+      <div id="complete-stars">★★★</div>
+      <div id="complete-stats"></div>
+      <div id="complete-buttons">
+        <button id="btn-replay" class="big-btn secondary">Replay shuffled</button>
+        <button id="btn-next" class="big-btn">Next postcard →</button>
+        <button id="btn-album" class="big-btn secondary">Album</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Classic scripts in dependency order, so the game also plays
+     straight from a file:// open, not only over HTTP. -->
+<script src="src/paint-kit.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/scenes-more.js"></script>
+<script src="src/differences.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/scoring.js"></script>
+<script src="src/progress.js"></script>
+<script src="src/hints.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
